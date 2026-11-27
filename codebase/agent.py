@@ -87,6 +87,11 @@ def answer(text: str) -> dict:
         return {"output": blocked}
 
     found = search_lesson(text)
+    from tools import _tokens
+    if not found and len(_tokens(text)) <= 2:
+        # G10: câu quá ít từ nội dung mà không tra ra gì → nhiều khả năng mơ hồ, hỏi lại thay vì nói "không có"
+        note("hỏi lại: câu mơ hồ, không tra ra đoạn")
+        return {"output": "Mình chưa rõ bạn đang hỏi phần nào. Bạn nói rõ khái niệm hoặc bài (vd Day07) bạn đang vướng được không?"}
     if not found:
         note("không có căn cứ: search_lesson rỗng")
         return {"output": "Phần này không có trong bài pre-class. " + GOI_Y_TA}

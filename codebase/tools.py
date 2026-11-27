@@ -1,18 +1,39 @@
-"""Công cụ của bài toán — NHÓM VIẾT. Điền ở guide bước 2.2 (thiết kế) và 3.2 (code).
+"""Công cụ của bài toán — Tra cứu đoạn bài giảng pre-class."""
+import json
+import os
+import re
+from tracing import tool, TOOLS  # noqa: F401
 
-Mỗi công cụ là một hàm Python có @tool. Docstring ghi đúng 4 ý như sơ đồ ở spec.md §4:
-    tên · input · output · có tác động ra ngoài không (gửi tin, sửa dữ liệu, chấm điểm…)
-Khung tự ghi mỗi lần gọi công cụ vào trace (tên, input, output rút gọn, thời gian, lỗi).
+_DATA_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "lessons.json")
 
-Số công cụ, kiểu công cụ do thiết kế của nhóm quyết định — có bài chỉ cần một công cụ tra cứu.
-Công cụ có tác động ra ngoài: KHÔNG tự làm. Trả về bản nháp chờ người duyệt (guide bước 2.2, "chỗ người duyệt").
-Dữ liệu công cụ đọc (bài mẫu, thông báo mẫu, lịch…): để trong data/ và mô tả ở data/DATA_CARD.md.
-"""
-from tracing import tool, TOOLS  # noqa: F401  (TOOLS: danh sách công cụ đã đăng ký, dùng khi viết vòng lặp agent)
+
+def _load_lessons() -> list[dict]:
+    with open(_DATA_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _tokenize(text: str) -> set[str]:
+    return set(re.findall(r"[a-zA-Z0-9À-ỹ/_-]+", text.lower()))
 
 
 @tool
-def search_example(query: str) -> list:
-    """(ví dụ — thay bằng công cụ của nhóm) Tra dữ liệu mẫu theo câu hỏi.
-    Input: câu hỏi (str). Output: danh sách đoạn {"code", "text"}. Không tác động ra ngoài."""
-    return [{"code": "VD-1", "text": "(ví dụ) đoạn dữ liệu giả — thay bằng dữ liệu thật của bài toán"}]
+def search_lesson(query: str) -> list:
+    """Tra cứu các đoạn bài giảng khớp với câu hỏi của học viên.
+    Input: câu hỏi (str). Output: danh sách tối đa 3 đoạn {"code", "title", "text"}. Không tác động ra ngoài."""
+    q_tokens = _tokenize(query)
+    if not q_tokens:
+        return []
+
+    scored = []
+    for item in _load_lessons():
+        haystack = f"{item['code']} {item['title']} {item['text']}"
+        h_tokens = _tokenize(haystack)
+        overlap = len(q_tokens & h_tokens)
+        if overlap >= 2 or item["code"].lower() in query.lower():
+            scored.append((overlap, item))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return [
+        {"code": item["code"], "title": item["title"], "text": item["text"]}
+        for _, item in scored[:3]
+    ]

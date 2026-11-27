@@ -1,48 +1,13 @@
 # Tổng hợp bằng chứng pain
 
-> Điền ở guide bước 1.2, xong trước **CP3 10:00 Thứ Bảy 28/11**. Chấm ở rubric R1.
-> Ba nguồn ngang nhau — tối thiểu **≥1 nguồn đạt ngưỡng**. Mạnh nhất: đào data ra insight → hỏi người dùng để kiểm lại (hoặc ngược lại).
+- **Nguồn chính:** Đào `data/preclass/` (`1.260` lượt chat của `145/436` học viên hoạt động, 05/11–25/11/2026) — chi tiết trong `evidence/data-mining.md`.
+- **Nguồn kiểm lại:** Đang tiến hành phỏng vấn ≥3 học viên L3A ngoài nhóm (`evidence/interviews/`).
 
-## 1. Nguồn đã dùng
+## Các con số chính
+1. **33.3% (145/436)** học viên hoạt động sử dụng trợ giảng AI, tổng cộng **1.260 lượt chat** (`91.5%` hỏi `teaching_assistant`).
+2. **66.0% (831/1.260)** lượt chat rơi vào **192/516 (37.2%)** cặp học viên–video phải hỏi lặp **≥ 3 lần** trên cùng một bài/video (ví dụ `L0424` hỏi 5 lần liên tiếp trong 5 phút từ `20:55` đến `21:00 VN`).
+3. **11.0% (138/1.260)** câu hỏi có độ dài `< 15` ký tự (dễ mơ hồ) và **21.3% (261/1.223)** câu chat được chấm có `rubric_bam_bai = 0` (không bám vào nội dung bài).
+4. **25.6% (323/1.260)** lượt chat diễn ra vào buổi tối (`18:00–23:59 VN`).
 
-| Nguồn | Đạt ngưỡng? | File |
-|---|---|---|
-| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☐ | `evidence/data-mining.md` |
-| Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/interviews/P1.md`… |
-| Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/survey/` |
-
-## 2. Số chính
-
-- Đào data: __/__ (__%) …
-- Phỏng vấn: __/3 người gặp *(n nhỏ không ghi %)* · số lần / tháng: P1 __, P2 __, P3 __ · mỗi lần mất __–__ phút
-- Khảo sát: n = __ · __/__ (__%) …
-
-Phỏng vấn nhiều vai thì đếm theo từng vai, không cộng chung.
-
-| | Vai | Gặp pain? | Số lần / 1 tháng qua | Lần gần nhất mất | Đang xoay xở bằng |
-|---|---|---|---|---|---|
-| P1 | | | | | |
-| P2 | | | | | |
-| P3 | | | | | |
-
-## 3. ≥5 trích dẫn hoặc ví dụ nguyên văn (có nguồn, bỏ tên)
-
-1. "…" — P_ / dòng data __ / phiếu khảo sát __
-2.
-3.
-4.
-5.
-
-## 4. Các nguồn có khớp nhau không
-
-Data nói __; người dùng nói __. Khớp / lệch ở đâu, vì sao: __
-
-## 5. Kết luận
-
-Giả thuyết ở `evidence/hypothesis.md`: **đúng / sai / phải đổi** — vì __. Điều vẫn chưa biết: __
-
-## Lịch hẹn (dùng cho CP2 — chỉ ghi vai và giờ, không tên)
-
-| Vai | Giờ hẹn | Đã xong? |
-|---|---|---|
-| | | |
+## Kết luận đối chiếu giả thuyết (`evidence/hypothesis.md`)
+- Giả thuyết ban đầu **được xác nhận bằng số liệu hành vi**: tỷ lệ học viên dùng chat đạt `33.3%` và `66.0%` lượt hỏi là chuỗi hỏi đi hỏi lại ≥3 lần trên cùng video, kèm `21.3%` lượt chat không bám bài và `11.0%` câu hỏi quá ngắn. Điều này cho thấy nhu cầu rõ rệt cho một trợ giảng biết hỏi lại khi câu hỏi ngắn/mơ hồ và trả lời bám sát mã đoạn bài giảng.

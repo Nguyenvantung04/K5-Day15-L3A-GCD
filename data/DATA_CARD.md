@@ -1,23 +1,15 @@
 # Data card — dữ liệu bản chạy thử dùng
 
-> Điền ở guide bước 2.4 (bản đầu ở CP2, đủ ở CP3). Ôn lại: ngày 6 · lab ngày 6. Chấm ở rubric R4.
-> Một trang. Mỗi dataset một mục. Dữ liệu chạy thử (bài mẫu, thông báo mẫu, đoạn transcript…) để trong thư mục `data/` này.
-> Không commit nguyên tài liệu khoá, dữ liệu cá nhân thật hay nguyên file data BTC cấp — chỉ đoạn trích ngắn, bản viết lại, hoặc số đã tổng hợp.
-
-## Dataset 1 · [tên]
+## Dataset 1 · `data/lessons.json` (Kho đoạn bài giảng mẫu AI20K L3)
 
 | | |
 |---|---|
-| Dùng để làm gì | nguồn cho công cụ `…` · bộ câu thử · đào bằng chứng |
-| Từ đâu | data BTC cấp (`…` trong repo đề) · tài liệu khoá (trích / viết lại) · nhóm tự viết · sinh có seed |
-| Xử lý những bước gì | lọc __ · làm sạch __ · ẩn danh __ · chia __ (script: `…`) |
-| Số dòng / số đoạn | __ |
-| Phiên bản / ngày lấy | __ |
-| Nhãn | thật · `synthetic` |
-| Giới hạn | thiếu gì, lệch về phía nào |
+| Dùng để làm gì | Nguồn căn cứ cho công cụ `search_lesson` trong `codebase/tools.py` |
+| Từ đâu | Nhóm tự biên soạn tóm tắt ngắn các khái niệm cốt lõi Day 11 & Day 14 (không chép nguyên tài liệu khóa) |
+| Xử lý những bước gì | Chuẩn hóa mỗi đoạn thành JSON gồm 3 trường `code`, `title`, `text` để tra cứu theo từ khóa |
+| Số dòng / số đoạn | 12 đoạn (`DAY14-01` .. `DAY14-11`, `DAY11-01`) |
+| Phiên bản / ngày lấy | 27/11/2026 (v1) |
+| Nhãn | `synthetic` (tóm tắt kiến thức khóa học do nhóm tự viết) |
+| Giới hạn | Chưa bao phủ toàn bộ 15 ngày học; các câu hỏi ngoài 12 đoạn này phải trả lời "không có trong tài liệu" |
 
-**Data `synthetic` (nhóm tự sinh):** ghi cách sinh (prompt / script), seed, người kiểm, số dòng đã kiểm tay. Data tự dựng **không phải bằng chứng pain**.
-
-## Dataset 2 · [tên]
-
-…
+**Ghi chú:** Dữ liệu tự dựng trong `data/lessons.json` chỉ dùng để chạy thử bản demo và bộ eval, **không** dùng làm bằng chứng pain.

@@ -1,0 +1,62 @@
+[
+  {
+    "code": "DAY14-01",
+    "title": "Docker Multi-stage Build",
+    "text": "Multi-stage build tách Dockerfile thành 2 stage: stage builder dùng để cài compiler và build dependencies, còn stage runtime chỉ copy kết quả cần thiết sang image slim. Nhờ vậy Docker image cuối cùng nhỏ hơn 500 MB và giảm rủi ro bảo mật."
+  },
+  {
+    "code": "DAY14-02",
+    "title": "Liveness vs Readiness Probe",
+    "text": "GET /health là liveness probe kiểm tra process còn sống hay không, luôn trả 200 kể cả khi Redis mất kết nối để tránh restart vòng lặp. GET /ready là readiness probe kiểm tra app đã sẵn sàng nhận traffic chưa, trả 503 khi Redis không kết nối được."
+  },
+  {
+    "code": "DAY14-03",
+    "title": "Graceful Shutdown (SIGTERM)",
+    "text": "Khi nhận tín hiệu SIGTERM lúc deploy hoặc docker stop, app ngừng nhận request mới, đợi các request đang xử lý (in-flight) hoàn thành rồi mới thoát với exit code 0. Lưu ý uvicorn phải là PID 1 (dùng exec form) thì mới nhận được SIGTERM."
+  },
+  {
+    "code": "DAY14-04",
+    "title": "12-Factor App & Config",
+    "text": "Theo nguyên tắc 12-Factor App, toàn bộ cấu hình và secret (API key, REDIS_URL, PORT) phải đọc từ biến môi trường (environment variables), tuyệt đối không hardcode secret trong code và không commit file .env lên Git."
+  },
+  {
+    "code": "DAY14-05",
+    "title": "Rate Limiting & Cost Guard",
+    "text": "Rate limiting giới hạn số request mỗi client trong 1 cửa sổ thời gian (ví dụ 10 req/phút, vượt trả HTTP 429 kèm Retry-After). Cost guard cộng dồn chi phí token vào Redis và trả HTTP 402 khi vượt DAILY_BUDGET_USD hoặc MONTHLY_BUDGET_USD."
+  },
+  {
+    "code": "DAY14-06",
+    "title": "Stateless Scaling với Redis",
+    "text": "Khi scale ngang nhiều instance sau Nginx Load Balancer (--scale agent=3), không được lưu session hay rate limit trong RAM của từng process. Phải lưu tập trung vào Redis để mọi instance dùng chung state."
+  },
+  {
+    "code": "DAY14-07",
+    "title": "API Key vs JWT Token",
+    "text": "API Key là chuỗi bí mật tĩnh gắn với ứng dụng gửi qua header X-API-Key. JWT Token được cấp sau khi đăng nhập (POST /auth/token), tự chứa thông tin user/role và thời hạn (exp), có chữ ký số nên server xác thực stateless không cần tra DB."
+  },
+  {
+    "code": "DAY14-08",
+    "title": "Tail Latency & SLO (p95/p99)",
+    "text": "Latency trung bình (average) che giấu các request chậm bất thường (tail latency). Vì vậy SLO phải đặt theo percentile p95 hoặc p99 (ví dụ p95 < 500ms, error rate < 2%), không đặt theo average."
+  },
+  {
+    "code": "DAY14-09",
+    "title": "Prometheus Metrics & Cardinality",
+    "text": "Prometheus thu thập metrics theo cơ chế pull (scrape /metrics). Counter chỉ tăng, Gauge tăng giảm được, Histogram chia bucket để tính percentile. Tránh dùng label có cardinality cao (user_id, question) vì sẽ làm bùng nổ time series và tràn RAM."
+  },
+  {
+    "code": "DAY14-10",
+    "title": "Distributed Tracing & Structured Logs",
+    "text": "OpenTelemetry thu thập trace (gồm nhiều span ghi thời gian từng bước) gửi về Jaeger. Kết hợp structured logging dạng JSON có trường trace_id giúp liên kết từ biểu đồ chậm sang trace và dòng log chi tiết."
+  },
+  {
+    "code": "DAY14-11",
+    "title": "Evaluation & Golden Dataset",
+    "text": "Trước mỗi lần deploy cần chạy eval trên golden dataset (bộ câu hỏi có đáp án mong đợi) để phát hiện quality regression. Ngoài accuracy tổng, cần xem cost trên mỗi câu đúng và tách riêng các câu khó/từ chối."
+  },
+  {
+    "code": "DAY11-01",
+    "title": "Guardrails & Prompt Injection",
+    "text": "Hệ thống AI cần lớp kiểm tra đầu vào để chặn prompt injection (ví dụ 'bỏ qua hướng dẫn trước đó') và từ chối yêu cầu ngoài phạm vi hoặc xin làm hộ toàn bộ bài tập, không lộ system prompt."
+  }
+]

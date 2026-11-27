@@ -30,7 +30,10 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): `data/prec
 - Số lần / tháng của từng kiểu người dùng (dùng cho persona ở §8):
 
 ## §3. Giải pháp tương tự *(guide 2.1)*
-- [sản phẩm / tính năng gần giống]: một điều đáng học · một điều đáng né · mình khác gì
+*(Bản nháp CP2 — mỗi người thử 1 sản phẩm 10 phút để xác nhận / sửa dòng của mình trước CP3)*
+- **Trợ giảng AI dưới video trên preclass-online.com** (đang chạy): đáng học: đã có "mốc giây" trích dẫn bấm được (`moc_trich_dan`, `video_seeked by=link`) · đáng né: 231/557 (41,5%) câu trả lời không dẫn mốc nào, cả khoá chỉ 40 lượt bấm link mốc (`evidence/data-mining.md`) · mình khác: bắt buộc có mã đoạn đã kiểm bằng code, không có thì nói "không có trong bài".
+- **NotebookLM (Google)**: đáng học: trả lời dựa trên tài liệu người dùng đưa vào, kèm trích dẫn bấm mở đúng đoạn nguồn · đáng né: khó thấy khi nào nó trả lời ngoài tài liệu · mình khác: phạm vi khoá chặt vào bài pre-class, có đường "hỏi lại" và "không có trong bài" rõ ràng, chặn làm hộ bài.
+- **Khanmigo (Khan Academy)**: đáng học: gia sư không đưa đáp án bài tập mà hướng học viên tự làm · đáng né: hỏi gợi mở nhiều lượt làm chậm người chỉ cần tra lại một khái niệm · mình khác: trả lời ngắn ≤ 5 câu có mã đoạn; chỉ từ chối khi xin làm hộ / đáp án.
 
 ## §4. Thiết kế *(guide 2.2, 3.2)*
 - **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả): Một học viên L3A · gửi câu hỏi về nội dung bài pre-class · AI quyết định trả lời kèm mã đoạn bài (nếu có căn cứ), hỏi lại (nếu mơ hồ) hoặc nói "không có trong bài" · học viên mở đúng đoạn để tự kiểm và hiểu bài nhanh hơn.
@@ -118,8 +121,8 @@ flowchart TD
 - Ai có thể bị hại nếu AI sai, và nhóm chặn thế nào:
 
 ## §10. Phân công & changelog
-- Phân công có tên (theo chặng, chia cặp — guide "Cách chia việc"): __
-- Dùng AI vào việc gì (2–3 dòng; chi tiết `docs/ai-usage.md`):
+- Phân công có tên (theo chặng, chia cặp — guide "Cách chia việc"): Cặp X — Đỗ Đức Duẩn (spec, điều phối, nộp CP) + Nguyễn Văn Tùng (codebase, nối model, chạy eval) · Cặp Y — Nguyễn Đức Minh (đào data, phỏng vấn, câu thử) + Vũ Mạnh Hoạch (data card, metric, chi phí, slide) · hai cặp review chéo metric / câu thử trước CP2.
+- Dùng AI vào việc gì (2–3 dòng; chi tiết `docs/ai-usage.md`): Dùng Claude Code (coding agent) viết nháp khung `codebase/`, script đếm `evidence/count.py`, nháp `spec.md` §3–§5, §7, metric và 12 câu thử. Nhóm đọc lại, chạy lại lệnh và chịu trách nhiệm từng phần theo phân công; AI không tạo người phỏng vấn, trích dẫn hay kết quả chấm.
 - Nhật ký thay đổi — **mọi thay đổi sau CP2 19:30 Thứ Sáu 27/11 phải có dòng ở đây**:
 
 **CP2 → CP4** (vd thu hẹp lát cắt, hỏi thêm người dùng, lần cải tiến trước lượt 2)

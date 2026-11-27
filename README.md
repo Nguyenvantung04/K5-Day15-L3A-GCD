@@ -1,7 +1,7 @@
 > Đây là khung repo nộp bài. Điền mọi chỗ `____`, giữ nguyên tên các mục. **Mục 0 xoá đi sau khi tạo repo xong.**
 > Giờ, mốc, luật, rubric: xem `README.md`, `02-guide.md`, `03-rubric.md` trong repo đề (bộ đề BTC phát).
 
-# [Tên nhóm] — [Tên lát cắt]
+# GCD — Trợ giảng pre-class trả lời có căn cứ theo mã đoạn
 
 **Thành viên, lớp, track:** xem [TEAMS.md](TEAMS.md). **Điền TEAMS.md đúng format**: khi chấm và đánh giá, BTC quét file này để ghép điểm cho từng người.
 
@@ -108,14 +108,16 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 | Thành phần | Thật / Giả | Ghi chú |
 |---|---|---|
-| Lời gọi AI ở quyết định trung tâm | **Thật** (bắt buộc từ CP3) | Model: ____ |
-|  |  |  |
+| Lời gọi AI ở quyết định trung tâm (`call_model` trong `codebase/agent.py` bước [3]) | **Giả** tại CP2 → **Thật** trước CP3 | Model: ____ (chọn khi nối model). Chế độ giả trả câu cố định theo đúng giao thức nhãn, token 0 |
+| Công cụ `search_lesson`, `get_segment` | Thật (code chạy thật) | Tra từ khoá trên `data/lessons/segments.json`, chưa dùng embedding |
+| Dữ liệu bài `data/lessons/segments.json` | Giả (`synthetic`) | 18 đoạn nhóm tự viết lại theo tên bài pre-class, chưa đối chiếu bài gốc |
+| Chặn đầu vào [1], kiểm mã đoạn [4] | Thật (code) | `codebase/agent.py` |
 
 ## Dùng AI vào việc gì
 
 2–3 dòng (bắt buộc): nhóm dùng công cụ AI nào để làm gì, người kiểm lại phần nào. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
 
-____
+Nhóm dùng Claude Code (coding agent) để viết nháp khung `codebase/`, script đếm `evidence/count.py`, nháp `spec.md` §3–§5, §7, `eval/metric_spec.yaml` và 12 câu thử. Người phụ trách từng phần (xem `TEAMS.md`) đọc lại, chạy lại lệnh và sửa; AI không tạo người phỏng vấn, trích dẫn hay kết quả chấm.
 
 ## File mẫu — điền ở bước nào
 

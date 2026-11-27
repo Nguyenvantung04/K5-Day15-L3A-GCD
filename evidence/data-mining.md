@@ -6,7 +6,7 @@
 - **Mẫu số lượt chat:** `1.260` dòng trong `chat.csv` (`1.223` dòng đã chấm `da_cham` trong `answers.csv`).
 - **Định nghĩa các chỉ số đếm:**
   1. Tỷ lệ học viên dùng trợ giảng AI: số `hv` duy nhất trong `chat.csv` / `436` học viên hoạt động.
-  2. Tỷ lệ lượt hỏi lặp lại nhiều lần trên cùng 1 video: nhóm theo cặp `(hv, transcript)` có `count >= 3`, tính tổng số lượt chat thuộc nhóm này / `1.260`.
+  2. Tỷ lệ lượt hỏi lặp lại nhiều lần trên cùng 1 video: lọc `transcript` có giá trị, nhóm theo cặp `(hv, transcript)` có `count >= 3`, tính tổng số lượt chat thuộc nhóm này / `1.260`.
   3. Tỷ lệ câu hỏi ngắn dễ mơ hồ: `do_dai_cau_hoi < 15` ký tự / `1.260`.
   4. Tỷ lệ câu chat không bám bài: `nguon == 'chat'` & `trang_thai_cham == 'da_cham'` & `rubric_bam_bai == 0` / `1.223`.
   5. Tỷ lệ chat buổi tối (18:00–23:59 giờ VN = `asked_at + 7h`) / `1.260`.

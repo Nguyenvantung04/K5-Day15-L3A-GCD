@@ -17,7 +17,10 @@ Chế độ giả (mặc định khi .env chưa có MODEL_PROVIDER, hoặc MODEL
 Nối model thật: điền .env (chép từ .env.example), rồi viết nhánh gọi API ở dưới theo docs/connect-model.md
 (có ví dụ OpenAI, Claude, model chạy trên máy, và cách nối nhà cung cấp khác). Không dán API key vào file này.
 """
+import json
 import os
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 from tracing import model_call
 
@@ -49,8 +52,51 @@ def call_model(system: str, user: str) -> dict:
         last = (user.strip().splitlines() or [""])[-1]
         return {"text": "[câu trả lời giả — chưa nối model] " + last[:60], "model": "fake", "tokens_in": 0, "tokens_out": 0}
 
-    # NHÓM VIẾT: gọi model thật ở đây (theo MODEL_PROVIDER, MODEL_NAME, API_KEY) rồi trả đúng 4 khoá.
-    # Ví dụ chép được cho từng nhà cung cấp: docs/connect-model.md mục 2.
-    raise NotImplementedError(
-        "chưa viết phần gọi model thật cho MODEL_PROVIDER=%s trong codebase/ai.py — xem docs/connect-model.md"
-        % MODEL_PROVIDER)
+    if MODEL_PROVIDER not in {"openai", "groq", "gemini"}:
+        raise ValueError("MODEL_PROVIDER hỗ trợ: fake, openai, groq, gemini.")
+    if not MODEL_NAME or not API_KEY:
+        raise ValueError("Cần điền MODEL_NAME và API_KEY trong .env.")
+
+    bases = {
+        "openai": "https://api.openai.com/v1",
+        "groq": "https://api.groq.com/openai/v1",
+        "gemini": "https://generativelanguage.googleapis.com/v1beta/openai",
+    }
+    body = {
+        "model": MODEL_NAME,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+    }
+    request = Request(
+        bases[MODEL_PROVIDER] + "/chat/completions",
+        data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {API_KEY}",
+            "Content-Type": "application/json",
+        },
+    )
+    try:
+        with urlopen(request, timeout=45) as response:
+            result = json.load(response)
+    except HTTPError as exc:
+        raise RuntimeError(f"{MODEL_PROVIDER} trả HTTP {exc.code}. Kiểm tra key, model và hạn mức.") from None
+    except (URLError, TimeoutError):
+        raise RuntimeError(f"Không kết nối được {MODEL_PROVIDER}. Kiểm tra mạng rồi thử lại.") from None
+
+    try:
+        text = result["choices"][0]["message"]["content"]
+        usage = result["usage"]
+        tokens_in = usage["prompt_tokens"]
+        tokens_out = usage["completion_tokens"]
+    except (KeyError, TypeError, IndexError):
+        raise RuntimeError("API thiếu nội dung hoặc số token thực tế.") from None
+    if not isinstance(text, str) or not text.strip():
+        raise RuntimeError("Model trả câu trả lời rỗng.")
+    return {
+        "text": text.strip(),
+        "model": result.get("model") or MODEL_NAME,
+        "tokens_in": tokens_in,
+        "tokens_out": tokens_out,
+    }

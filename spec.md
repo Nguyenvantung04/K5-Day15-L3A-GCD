@@ -70,7 +70,7 @@ Data BTC cấp đã dùng: `data/preclass/` (`chat.csv`, `answers.csv`, `events.
   | G1 / G2 — nói rõ giới hạn khả năng | Bước 2: không tìm thấy căn cứ → nói rõ "Không có trong tài liệu bài học" |
   | G11 — giải thích vì sao / trỏ nguồn | Bước 3: mọi ý chính bắt buộc kèm `[DAY14-XX]` hoặc `[DAY11-XX]` |
 
-- Phần còn giả ở CP2: Chưa nối API key model thật (`call_model` đang chạy chế độ mock cho đến CP3).
+- CP3: `call_model` hỗ trợ Gemini, Groq và OpenAI qua API. Sau khi tổng hợp, chương trình chỉ hiện thẻ nguồn mà câu trả lời trích và kiểm mọi mã trích có trong kết quả tra cứu. Nếu thiếu mã hoặc mã sai, chương trình chuyển sang nhánh ngoài bài. Độ đúng nội dung của từng trích dẫn được chấm trong eval.
 
 ## §5. Chỗ khó — 4 lớp *(guide 2.3)*
 - (1) Nguồn sự thật: câu hỏi ngoài 12 đoạn bài giảng → `T10`

@@ -46,8 +46,15 @@ API_KEY = (os.environ.get("API_KEY") or "").strip()
 @model_call
 def call_model(system: str, user: str) -> dict:
     if MODEL_PROVIDER == "fake":
-        last = (user.strip().splitlines() or [""])[-1]
-        return {"text": "[câu trả lời giả — chưa nối model] " + last[:60], "model": "fake", "tokens_in": 0, "tokens_out": 0}
+        # Câu giả theo đúng giao thức nhãn của agent.py (TRA_LOI + mã đoạn đầu tiên trong căn cứ) để luồng
+        # đi hết tới bước kiểm đầu ra. KHÔNG phải AI thật — model "fake", token 0, lượt eval không được tính.
+        import re
+        m = re.search(r"^\[(D\d{2}-S\d{2})\] ([^:\n]+)", user, re.M)
+        if m:
+            text = "TRA_LOI\n[câu trả lời giả — chưa nối model] Xem đoạn \"%s\" [%s]." % (m.group(2), m.group(1))
+        else:
+            text = "KHONG_CO\n[câu trả lời giả — chưa nối model]"
+        return {"text": text, "model": "fake", "tokens_in": 0, "tokens_out": 0}
 
     # NHÓM VIẾT: gọi model thật ở đây (theo MODEL_PROVIDER, MODEL_NAME, API_KEY) rồi trả đúng 4 khoá.
     # Ví dụ chép được cho từng nhà cung cấp: docs/connect-model.md mục 2.

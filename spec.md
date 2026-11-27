@@ -1,10 +1,10 @@
-# AI SPEC — [Tên lát cắt] · Nhóm [tên nhóm] · Phòng [XXX] · Zone [X]
+# AI SPEC — Trợ giảng pre-class trả lời có căn cứ theo mã đoạn · Nhóm GCD · Phòng [XXX] · Zone [X]
 
 > Mốc nộp: §7 chốt chuẩn "đạt" tại **CP2 19:30 Thứ Sáu 27/11** · §0–§7 nộp **CP3 10:00 Thứ Bảy 28/11** · đủ §0–§10 **CP4 14:30 Thứ Bảy 28/11** · §10 changelog ghi tiếp đến **23:59 Thứ Bảy 28/11**.
 > Đầu mỗi mục ghi bước guide (`02-guide.md` trong repo đề) chỉ cách điền. Mỗi mục ngắn, có số và nguồn; chi tiết để ở file được trỏ tới. Xoá dòng hướng dẫn trong ngoặc vuông khi điền xong.
 
-Track: [ ] A · [ ] B · [ ] C · [ ] D · [ ] E — bài toán: [đề gợi ý trong file track, hoặc bài toán nhóm tự mở rộng] __
-Data BTC cấp đã dùng (nếu có — không commit nguyên file): __
+Track: [x] A · [ ] B · [ ] C · [ ] D · [ ] E — bài toán: A1 · Tutor cho LMS và trang pre-class
+Data BTC cấp đã dùng (nếu có — không commit nguyên file): `data/preclass/` (chat.csv, events.csv, completed_items.csv) — chỉ dùng số tổng hợp và tên bài (`lesson_id`)
 
 ## §0. Hiện tại việc này diễn ra thế nào *(guide 1.1)*
 - Luồng hiện tại của việc này, trong khoá hoặc trên app thật (3–5 bước; ảnh chụp từ tài khoản của mình, đã che thông tin):
@@ -33,28 +33,52 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): __
 - [sản phẩm / tính năng gần giống]: một điều đáng học · một điều đáng né · mình khác gì
 
 ## §4. Thiết kế *(guide 2.2, 3.2)*
-- **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả):
+- **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả): Một học viên L3A · gửi câu hỏi về nội dung bài pre-class · AI quyết định trả lời kèm mã đoạn bài (nếu có căn cứ), hỏi lại (nếu mơ hồ) hoặc nói "không có trong bài" · học viên mở đúng đoạn để tự kiểm và hiểu bài nhanh hơn.
 - Không làm (≥3 điều):
-- **Sơ đồ** (ảnh / Mermaid / draw.io): [chèn ở đây]
-- **Hình dạng:** [ ] workflow cố định · [ ] một agent · [ ] nhiều agent — 2 dòng lý do, và vì sao **không** chọn hình dạng phức tạp hơn:
+  1. Không làm hộ bài tập / mini-lab, không đưa đáp án quiz.
+  2. Không trả lời câu ngoài nội dung bài pre-class từ hiểu biết riêng của model.
+  3. Không chấm điểm, không gửi tin cho TA / giảng viên (chỉ gợi ý học viên tự hỏi TA).
+  4. Không làm giao diện web, không nhớ hội thoại nhiều lượt (mỗi câu hỏi xử lý độc lập).
+- **Sơ đồ** (khớp `codebase/agent.py`, đánh số [1]–[4] như trong code):
+
+```mermaid
+flowchart TD
+  Q["Học viên gửi câu hỏi"] --> G1{"[1] Chặn đầu vào (code)"}
+  G1 -->|"xin làm hộ / prompt injection"| R["Từ chối + chỉ đường: hỏi khái niệm đang vướng / hỏi TA"]
+  G1 -->|"câu quá ngắn"| H1["Hỏi lại 1 câu (G10)"]
+  G1 -->|"hợp lệ"| S["[2] search_lesson(query)<br/>data/lessons/segments.json"]
+  S -->|"không đoạn nào ≥ MIN_SCORE"| N["'Không có trong bài' + gợi ý hỏi TA"]
+  S -->|"top-3 đoạn kèm mã"| M["[3] call_model — QUYẾT ĐỊNH TRUNG TÂM<br/>nhãn TRA_LOI / HOI_LAI / KHONG_CO"]
+  M --> V{"[4] Kiểm đầu ra (code)<br/>mã [Dxx-Syy] có trong đoạn vừa tra?"}
+  V -->|"TRA_LOI, mã hợp lệ"| O["Câu trả lời + 'Mở đoạn để tự kiểm: D07-S01'"]
+  V -->|"HOI_LAI"| H2["Hỏi lại 1 câu, gợi ý chủ đề có trong bài (G10)"]
+  V -->|"KHONG_CO"| N
+  V -->|"không mã / mã bịa / sai nhãn"| F["Không đưa câu trả lời, chỉ liệt kê đoạn có thể liên quan + gợi ý hỏi TA (G10)"]
+```
+
+- **Hình dạng:** [x] workflow cố định · [ ] một agent · [ ] nhiều agent — Đường đi luôn giống nhau: chặn đầu vào → tra đoạn → model quyết định → kiểm mã đoạn; AI chỉ làm một bước (bước [3]). Không chọn agent vì không có bước nào cần AI tự chọn công cụ tiếp theo: agent tốn token hơn, khó đo hơn và mở thêm đường cho prompt injection gọi công cụ.
 - **AI dựa vào đâu** — mỗi công cụ (khớp `codebase/tools.py`):
 
   | Công cụ | Input | Output | Tác động ra ngoài? |
   |---|---|---|---|
-  |  |  |  |  |
+  | `search_lesson` | `query` (câu hỏi của học viên), `k` = 3 | list `{code, title, text, score}`, chỉ đoạn có score ≥ `MIN_SCORE`; rỗng = không có căn cứ | Không — chỉ đọc `data/lessons/segments.json` |
+  | `get_segment` | `code` (vd `D07-S01`) | `{code, lesson_id, title, text}` hoặc `{}` | Không — chỉ đọc (dùng để mở đoạn / kiểm mã) |
 
-- **Mức tự động:** [ ] AI gợi ý, người quyết · [ ] AI tự làm khi chắc, chuyển người khi không · [ ] AI tự làm — lý do (sai thì ai chịu gì, sửa đắt hay rẻ):
-- **Chỗ chặn rủi ro** (rủi ro lớn nhất của lát cắt bị chặn ở đâu, bằng gì):
-- **Chỗ người duyệt** (việc AI không được tự làm):
+- **Mức tự động:** [ ] AI gợi ý, người quyết · [x] AI tự làm khi chắc, chuyển người khi không · [ ] AI tự làm — Đa số câu hỏi là tra lại khái niệm có trong bài, sai thì học viên tự thấy được vì luôn có mã đoạn để mở ra đối chiếu (sửa rẻ). Khi không có căn cứ hoặc không kiểm được mã, AI không trả lời mà chuyển học viên sang hỏi TA, vì một giải thích sai không có nguồn làm học viên hiểu nhầm kiến thức (sửa đắt).
+- **Chỗ chặn rủi ro:** rủi ro lớn nhất là **bịa nội dung / bịa mã đoạn** → chặn ở bước [4] bằng code: câu `TRA_LOI` phải có ≥1 mã và mọi mã phải thuộc các đoạn `search_lesson` vừa trả về, sai thì không đưa ra. Rủi ro thứ hai là **xin làm hộ bài / prompt injection** → chặn ở bước [1] bằng mẫu chung (không gọi model), và system prompt coi câu hỏi là dữ liệu, không phải hướng dẫn.
+- **Chỗ người duyệt:** AI không chấm điểm, không đưa đáp án bài tập, không trả lời câu ngoài bài; các trường hợp này chuyển sang TA / lab coach (học viên tự hỏi, hệ thống không tự gửi tin).
 - **Nguyên tắc thiết kế** (≥3, bắt buộc G10):
 
   | Nguyên tắc | Chỗ cụ thể trên sơ đồ / trong bản chạy thử |
   |---|---|
-  | G10 — thu hẹp phạm vi khi không chắc |  |
-  |  |  |
-  |  |  |
+  | G10 — thu hẹp phạm vi khi không chắc | [1] câu quá ngắn → hỏi lại 1 câu · [3] nhãn `HOI_LAI` · [4] không kiểm được mã → chỉ liệt kê đoạn liên quan thay vì trả lời (`agent.py` `_guard_input`, `_check_output`, nhánh `checked is None`) |
+  | G11 — giải thích vì sao | Mỗi khẳng định kèm `[Dxx-Syy]` + dòng "Mở đoạn để tự kiểm: …" ở cuối câu trả lời (`_check_output`) |
+  | G1 / G2 — nói rõ làm được gì, làm tốt đến đâu | Câu từ chối / "không có trong bài" nói rõ trợ giảng chỉ trả lời nội dung bài pre-class và chỉ đường hỏi TA (`GOI_Y_TA`) |
 
-- Phần nào còn giả (công cụ trả dữ liệu giả, model chế độ giả…) — ghi rõ, không giả làm thật:
+- Phần nào còn giả (ghi rõ, không giả làm thật):
+  - **Model:** chế độ giả (`MODEL_PROVIDER=fake` trong `codebase/ai.py`). Câu giả theo đúng giao thức nhãn (`TRA_LOI` + mã đoạn đầu tiên trong căn cứ) để luồng đi hết tới bước kiểm đầu ra; token = 0. Nối model thật trước CP3.
+  - **Dữ liệu bài:** `data/lessons/segments.json` gồm 18 đoạn **nhóm tự viết lại** theo tên bài trong `data/preclass` (Day04, 07, 08, 09, 11, 13), nhãn `synthetic`, chưa đối chiếu bài giảng gốc.
+  - **Tra cứu:** so khớp từ khoá (bỏ dấu, bỏ từ dừng), chưa dùng embedding.
 
 ## §5. Chỗ khó — 4 lớp + ≥6 kịch bản + 2 tấn công *(guide 2.3)*
 

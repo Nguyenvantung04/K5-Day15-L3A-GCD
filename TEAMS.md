@@ -13,4 +13,5 @@
 |---|---|---|---|---|
 | 1 | Đỗ Đức Duẩn | 2A202603590 | Đội trưởng | Điều phối nhóm, nộp checkpoint, thiết kế spec.md và codebase |
 | 2 | Nguyễn Văn Tùng | 2A202603471 | Thành viên | Xây dựng codebase gọi AI thật, guardrails và chạy eval |
-| 3 | ____ | ____ | Thành viên | Đào data preclass, phỏng vấn người dùng, bộ câu thử và chi phí |
+| 3 | Nguyễn Đức Minh | 2A202603633 | Thành viên | Đào data preclass, phỏng vấn người dùng và bộ câu thử benchmark.csv |
+| 4 | Vũ Mạnh Hoạch | 2A202603500 | Thành viên | Data card, metric_spec.yaml, mô phỏng chi phí và slide demo |

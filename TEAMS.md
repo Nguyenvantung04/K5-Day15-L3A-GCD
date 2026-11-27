@@ -7,7 +7,7 @@
 - Tên nhóm: GCD
 - Lớp: L3A
 - Track: A
-- Link repo: ____
+- Link repo: https://github.com/Nguyenvantung04/K5-Day15-L3A-GCD
 
 | STT | Họ và tên | Mã học viên | Vai trò | Phần việc chính |
 |---|---|---|---|---|

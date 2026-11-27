@@ -1,6 +1,6 @@
 # Tổng hợp bằng chứng pain
 
-- **Nguồn chính:** Đào `data/preclass/` (`1.260` lượt chat của `145/436` học viên hoạt động, 05/11–25/11/2026) — chi tiết trong `evidence/data-mining.md`.
+- **Nguồn chính:** Đào `data/preclass/` (`1.260` lượt chat của `145/436` học viên hoạt động, 05/11–25/11/2026) kết hợp quan sát trực tiếp cấu trúc `130` phần (`D01`–`D15`) trên `preclass-online.com` — chi tiết trong `evidence/data-mining.md`.
 - **Nguồn kiểm lại:** Đang tiến hành phỏng vấn ≥3 học viên L3A ngoài nhóm (`evidence/interviews/`).
 
 ## Các con số chính

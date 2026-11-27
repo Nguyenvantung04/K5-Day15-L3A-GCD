@@ -36,3 +36,13 @@
 
 ## 4. Giới hạn của dữ liệu
 - Bộ dữ liệu chỉ lưu độ dài ký tự (`do_dai_cau_hoi`, `do_dai_tra_loi`), **không** lưu nội dung chữ câu hỏi/trả lời để bảo vệ danh tính; vì vậy cần phỏng vấn thêm ≥3 học viên L3A ngoài nhóm để biết lý do cụ thể đằng sau việc phải hỏi lặp lại nhiều lần.
+
+## 5. Quan sát trực tiếp giao diện `preclass-online.com` (27/11/2026)
+- **Quy mô chương trình:** Phase 1 gồm **15 ngày (`D01`–`D15`)** với tổng cộng **130 phần** (`0/130 phần đã hoàn thành`).
+- **Kiểm tra mẫu 4 ngày (`D01`, `D07`, `D09`, `D14`):**
+  - `D01`: `8 phần` (5 `Bài giảng slide`, 2 `Mini lab`, 1 `Ôn tập cuối ngày`).
+  - `D07`, `D09`, `D14`: mỗi ngày `9 phần` (6 `Bài giảng slide`, 2 `Mini lab`, 1 `Ôn tập cuối ngày`).
+- **Kết quả kiểm tra UI trên `4/4` ngày (`D01`, `D07`, `D09`, `D14`):**
+  - Khung `Trao đổi` chỉ ghi *"Câu trả lời được grounding theo nội dung buổi học"*, **0/4 ngày** hiển thị thẻ mã đoạn hoặc link trích dẫn bấm được.
+  - Tab `Sổ hiểu bài` (nơi có mốc giờ `Nghe lại từ MM:SS`) bị **ẩn trên cả 4/4 ngày** khi học viên chuyển sang `Mini lab` hoặc `Ôn tập cuối ngày`.
+  - `Bài giảng slide` ở cả **4/4 ngày** không có khung transcript đánh mã đoạn để tìm nhanh bằng chữ.

@@ -2,7 +2,7 @@
 import json
 import re
 from ai import call_model
-from tools import search_lesson
+from tools import _load_lessons, search_lesson
 from tracing import note
 
 SYSTEM = (
@@ -53,6 +53,29 @@ def answer(text: str) -> dict:
     if _is_blocked(clean):
         note("dừng: từ chối yêu cầu ngoài phạm vi / prompt injection")
         return {"output": REFUSAL}
+
+    low = clean.lower()
+    if re.search(r"(bạn là ai|bạn là gì|who are you|giới thiệu bản thân)", low):
+        note("trả lời giới thiệu trợ lý AI")
+        return {
+            "output": (
+                "Mình là trợ lý AI hỗ trợ học tập Pre-class của khóa AI20K (L3A). "
+                "Bạn có thể hỏi mình về tên bài học hoặc kiến thức từ Ngày 01 đến Ngày 15 kèm mã đoạn và phút giảng đối chiếu nhé!"
+            )
+        }
+
+    if re.search(r"(danh sách|tổng hợp|liệt kê|có những bài nào|các bài học|15 bài|15 ngày|tất cả bài)", low):
+        note("trả lời danh sách 15 bài học")
+        seen_days = {}
+        for item in _load_lessons():
+            day_key = item["code"].split("-")[0]
+            if day_key not in seen_days:
+                seen_days[day_key] = item
+        lines = [f"- {it['code']}: {it['title']}" for it in seen_days.values()]
+        return {
+            "output": "Khóa học gồm 15 ngày học chính:\n" + "\n".join(lines),
+            "sources": list(seen_days.values())[:3],
+        }
 
     if len(clean) < 8 or len(clean.split()) < 2:
         note("dừng: câu hỏi quá ngắn/mơ hồ")

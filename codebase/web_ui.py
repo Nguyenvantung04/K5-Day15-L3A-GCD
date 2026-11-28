@@ -149,6 +149,21 @@ HTML_PAGE = """<!DOCTYPE html>
       white-space: pre-wrap;
       word-break: break-word;
     }
+    .bubble.md { white-space: normal; }
+    .bubble.md p { margin: 0 0 6px; }
+    .bubble.md p:last-child { margin-bottom: 0; }
+    .bubble.md .md-h { font-weight: 700; }
+    .bubble.md ul { margin: 0 0 6px; padding-left: 20px; }
+    .bubble.md li { margin: 2px 0; }
+    .bubble.md li.lvl1 { margin-left: 18px; list-style: circle; }
+    .bubble.md li.lvl2, .bubble.md li.lvl3 { margin-left: 36px; list-style: square; }
+    .bubble.md code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, Menlo, monospace;
+      font-size: 13px;
+    }
     .msg.user .bubble {
       background: var(--user-bg);
       color: #ffffff;
@@ -256,7 +271,12 @@ HTML_PAGE = """<!DOCTYPE html>
 
       const bubble = document.createElement("div");
       bubble.className = "bubble";
-      bubble.textContent = text;
+      if (role === "bot") {
+        bubble.classList.add("md");
+        bubble.innerHTML = renderMarkdown(text);
+      } else {
+        bubble.textContent = text;
+      }
       wrap.appendChild(bubble);
 
       if (sources && sources.length > 0) {
@@ -282,6 +302,38 @@ HTML_PAGE = """<!DOCTYPE html>
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    // Markdown tối giản cho câu trả lời của model: escape HTML trước rồi mới đổi
+    // **đậm**, `code`, tiêu đề #, gạch đầu dòng - / * (thụt lề = cấp lồng nhau).
+    function renderInline(str) {
+      return str
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\\*\\*([^*]+)\\*\\*/g, "<strong>$1</strong>");
+    }
+
+    function renderMarkdown(text) {
+      const lines = escapeHtml(text).split("\\n");
+      let html = "";
+      let inList = false;
+      for (const raw of lines) {
+        const item = raw.match(/^(\\s*)[-*]\\s+(.*)$/);
+        if (item) {
+          if (!inList) { html += "<ul>"; inList = true; }
+          const level = Math.min(Math.floor(item[1].length / 2), 3);
+          html += `<li class="lvl${level}">${renderInline(item[2].trim())}</li>`;
+          continue;
+        }
+        if (inList) { html += "</ul>"; inList = false; }
+        const heading = raw.match(/^#{1,6}\\s+(.*)$/);
+        if (heading) {
+          html += `<p class="md-h">${renderInline(heading[1].trim())}</p>`;
+        } else if (raw.trim()) {
+          html += `<p>${renderInline(raw.trim())}</p>`;
+        }
+      }
+      if (inList) html += "</ul>";
+      return html;
     }
 
     function askSample(text) {

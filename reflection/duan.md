@@ -1,0 +1,10 @@
+# Reflection — Đỗ Đức Duẩn
+
+1. Vai trò + phần mình làm (trỏ tới file / commit):
+Mình là đội trưởng nhóm GCD (`TEAMS.md`): điều phối phân công 4 thành viên, theo dõi tiến độ và nộp các checkpoint CP1–CP4, cùng nhóm thống nhất lát cắt một câu và thiết kế trong `spec.md` §4. Phần code mình trực tiếp làm là hiển thị Markdown cho câu trả lời của bot trong giao diện web `codebase/web_ui.py` (commit `fee6746`) — trước đó chữ đậm, `code` và gạch đầu dòng lồng nhau hiện ra dạng ký hiệu thô — và thêm cấu hình chạy web UI `.claude/launch.json` (commit `fb6fed5`), sau đó merge nhánh chung (`b89b473`).
+
+2. AI hỗ trợ mình thế nào (việc gì, công cụ gì, chỗ nào phải sửa lại output AI):
+Mình dùng Claude Code để viết bộ render Markdown tối giản cho bong bóng chat của bot, chỉ dùng thư viện chuẩn đúng quy ước khung (không thêm thư viện vào `requirements.txt`). Chỗ phải kiểm lại output AI: bắt buộc escape HTML **trước** rồi mới chuyển `**đậm**`, `code`, tiêu đề, danh sách thụt lề, để câu trả lời của model hoặc câu hỏi người dùng không chèn được HTML/script vào trang; và giữ tin nhắn của người dùng ở dạng văn bản thuần, chỉ render Markdown cho tin của bot. Mình cũng dùng AI để rà `spec.md` và đối chiếu với `AGENTS.md`, nhưng phải tự kiểm lại các con số trong spec có ghi nguồn hoặc đánh dấu *(tự ước tính)*.
+
+3. Một câu thử trượt của nhóm và mình học được gì từ nó:
+Ở lượt 1 (`eval/run-1.csv`), câu `T03` (*"Tại sao docker stop bị mất request hoặc chờ 10s mới tắt?"*) bị trượt: bot trả lời "Không tìm thấy nội dung này trong tài liệu bài học" dù đoạn `[DAY14-03]` có nói về SIGTERM / PID 1. Lỗi này nằm trong nhóm "báo ngoài bài khi có căn cứ" (T03, T05, T09) — đau nhất với học viên vì làm họ mất niềm tin vào trợ giảng. Mình học được rằng học viên mô tả **triệu chứng** ("mất request", "chờ 10s") chứ không gọi đúng tên khái niệm, nên prompt phải hướng model nối triệu chứng với cơ chế trong căn cứ; và từ chối nhầm câu trong bài cũng là lỗi, không phải "an toàn". Sau cải tiến ở lượt 2 nhóm lỗi này đạt 4/4 (`eval/report.md` §3).

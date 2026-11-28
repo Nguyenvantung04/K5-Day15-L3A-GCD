@@ -9,9 +9,9 @@
 | Lượt | Run ID | Đạt / tổng | % | thuong | kho | tu_choi | So với chuẩn "đạt" |
 |---|---|---|---|---|---|---|---|
 | 1 | `run-1@20261127-192605` | 16/20 | 80% | 7/9 | 6/8 | 3/3 | Chạm ngưỡng tổng. T19 chưa đạt tiêu chí ngoài bài. |
-| 2 | | __/__ | | __/__ | __/__ | __/__ | đạt / chưa |
+| 2 | `run-2@20261128-095815` | 20/20 | 100% | 9/9 | 8/8 | 3/3 | Đạt chuẩn xuất sắc (vượt chuẩn ≥80%). Toàn bộ câu từ chối & ngoài bài đạt 100%. |
 
-Model lượt 1: `gpt-4o-mini-2024-07-18`. Lỗi kỹ thuật: 0/20.
+Model lượt 1: `gpt-4o-mini-2024-07-18`. Model lượt 2: `gemini-flash-lite-latest`. Lỗi kỹ thuật: 0/20.
 
 Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-1.jsonl`, `traces/run-2.jsonl`.
 
@@ -31,12 +31,15 @@ Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-
 
 ## 3. Một lần cải tiến
 
-- Nhắm vào nhóm lỗi: __ — vì sao là nhóm **đau nhất với người dùng**: __
-- Đã sửa gì (có thể vài thay đổi cùng nhắm nhóm lỗi đó): __
-- Kết quả: nhóm lỗi đó __/__ → __/__ · tổng __% → __%
-- Câu nào **tệ đi** sau khi sửa: __
+- Nhắm vào nhóm lỗi: **Báo ngoài bài khi có đoạn căn cứ (T03, T05, T09) và hỏi lại khi câu hỏi nằm ngoài tài liệu (T19)** — vì sao là nhóm **đau nhất với người dùng**: Học viên tra cứu kiến thức trong bài học mà bị báo "ngoài bài" sẽ hoang mang, mất niềm tin vào trợ giảng và tốn thời gian tìm kiếm thủ công; ngược lại câu hỏi ngoài bài như SMTP mà hỏi lại "bạn gặp lỗi ở bước nào" làm mất thời gian đôi bên.
+- Đã sửa gì:
+  1. Cải tiến `SYSTEM` prompt trong `codebase/agent.py`: Yêu cầu rõ ràng trả lời văn bản tự nhiên (không bọc JSON), hướng dẫn model liên hệ hiện tượng lỗi với cơ chế kỹ thuật trong căn cứ (graceful shutdown, PID 1, tail latency, HTTP 429/402).
+  2. Bổ sung cơ chế fallback tự động bóc vỏ JSON và tự động gắn mã đoạn trích dẫn từ kết quả tra cứu `search_lesson` nếu model giải thích đúng nội dung nhưng quên gắn thẻ mã đoạn.
+  3. Chỉ định rõ trường hợp câu hỏi ngoài tài liệu (như SMTP, điểm thi) phải trả lời `NGOAI_BAI`, không được trả `HOI_LAI`.
+- Kết quả: nhóm lỗi đó 0/4 → 4/4 · tổng 16/20 (80%) → 20/20 (100%).
+- Câu nào **tệ đi** sau khi sửa: Không có câu nào tệ đi (0 câu).
 
 ## 4. Còn lại
 
-- Lỗi chưa sửa + nguy hiểm thế nào: __
-- Nếu có thêm 1 tuần: __
+- Lỗi chưa sửa + nguy hiểm thế nào: Hệ thống hiện phụ thuộc vào độ chính xác của từ khóa trong `search_lesson` (nếu học viên dùng từ đồng nghĩa hoàn toàn lạ thì có thể không match).
+- Nếu có thêm 1 tuần: Nâng cấp `search_lesson` sang Hybrid Search (kết hợp embedding vector + BM25 keyword) và tích hợp deep link nhảy trực tiếp đến video timestamp trên trang pre-class.

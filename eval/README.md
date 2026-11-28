@@ -34,7 +34,7 @@
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
 | 1 | `run-1@20261127-192605` | `gpt-4o-mini-2024-07-18` | Workflow CP3: guardrail, tra đoạn, tổng hợp và kiểm mã trích dẫn | 16/20 | 80% | Chạm ngưỡng tổng. T19 chưa đạt tiêu chí ngoài bài. |
-| 2 | | | | __/__ | | |
+| 2 | `run-2@20261128-095815` | `gemini-flash-lite-latest` | Cải tiến prompt hiện tượng lỗi, bóc vỏ JSON, tự động bảo đảm mã đoạn trích dẫn và phân biệt rõ câu ngoài bài | 20/20 | 100% | Đạt chuẩn xuất sắc (vượt chuẩn ≥80%). |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 

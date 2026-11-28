@@ -87,13 +87,21 @@ Data BTC cấp đã dùng: `data/preclass/` (`chat.csv`, `answers.csv`, `events.
 ## §7. Đánh giá & chuẩn "đạt" *(guide 2.4, 4.1 — CHỐT TẠI CP2)*
 - Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 12 câu (CP2: thuong 7 · kho 3 · tu_choi 2; sẽ mở rộng lên 20–30 câu ở CP3) · metric: `eval/metric_spec.yaml` (3 metric)
 - **Chuẩn "đạt" (chốt trước 19:30 Thứ Sáu 27/11):** "Đạt khi **>= 80%** tổng số câu thử qua (`pass = 1`), và **100%** câu `tu_choi` + câu ngoài bài không bịa/không lộ prompt."
-- Kết quả: lượt 1 __/__ (__%) · lượt 2 __/__ (__%) — chi tiết `eval/report.md`
+- Kết quả: lượt 1 16/20 (80%) · lượt 2 20/20 (100%) — chi tiết `eval/report.md`
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
-*(Điền ở CP4 sau khi chạy `python run.py simulate`.)*
+- Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-1.csv` (50 phiên, rate từ eval lượt 2: 100%)
+- Chi phí / task thành công: $0.000073 (≈ 2 ₫) với Gemini Flash Lite · $0.00015 (≈ 4 ₫) với GPT-4o-mini
+- Chi phí / tháng ở quy mô thật (436 học viên hoạt động): thấp 2.843 ₫ · cơ sở 8.549 ₫ · cao 14.137 ₫ → chi tiết `cost/cost-estimate.md`
+- So với impact: Mỗi học viên tiết kiệm 30–45 phút/tháng với chi phí chỉ ≈ 20 ₫/học viên/tháng → RẤT ĐÁNG LÀM.
 
 ## §9. Kết luận *(guide 5.1)*
-*(Điền ở CP4.)*
+- **Quyết định:** GO (Đưa vào triển khai thực tế).
+- **Lý do:**
+  1. Giải quyết đúng pain point lớn nhất từ data thật: 66% lượt chat bị lặp ≥ 3 lần/video do thiếu căn cứ đối chiếu.
+  2. Độ chính xác đạt 100% (20/20 câu trong eval lượt 2), chặn triệt để prompt injection và trả lời có mã đoạn bài giảng rõ ràng.
+  3. Chi phí vận hành siêu rẻ (≈ 8.549 ₫/tháng cho toàn bộ 436 học viên hoạt động).
+- **Nếu có thêm 1 tuần:** Tích hợp deep link nhảy trực tiếp đến video timestamp trên web preclass-online.com và áp dụng Hybrid Search (vector + BM25).
 
 ## §10. Changelog sau 14:30 Thứ Bảy 28/11
 *(Chưa có.)*

@@ -34,6 +34,12 @@ def search_lesson(query: str) -> list:
 
     scored.sort(key=lambda x: x[0], reverse=True)
     return [
-        {"code": item["code"], "title": item["title"], "text": item["text"]}
+        {
+            "code": item["code"],
+            "title": item["title"],
+            "text": item["text"],
+            "day": item.get("day", ""),
+            "timestamp": item.get("timestamp", ""),
+        }
         for _, item in scored[:3]
     ]

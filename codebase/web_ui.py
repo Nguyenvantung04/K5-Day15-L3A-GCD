@@ -265,7 +265,9 @@ HTML_PAGE = """<!DOCTYPE html>
         for (const s of sources) {
           const card = document.createElement("div");
           card.className = "source-card";
-          card.innerHTML = `<strong>[${escapeHtml(s.code)}] ${escapeHtml(s.title)}</strong><br>${escapeHtml(s.text)}`;
+          const loc = [s.day, s.timestamp].filter(Boolean).join(" · ");
+          const locHtml = loc ? `<div style="margin:4px 0;font-size:12.5px;color:#1d4ed8;font-weight:600;">📺 ${escapeHtml(loc)}</div>` : "";
+          card.innerHTML = `<strong>[${escapeHtml(s.code)}] ${escapeHtml(s.title)}</strong>${locHtml}<div>${escapeHtml(s.text)}</div>`;
           srcWrap.appendChild(card);
         }
         wrap.appendChild(srcWrap);

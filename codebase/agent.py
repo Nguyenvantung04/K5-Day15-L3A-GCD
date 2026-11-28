@@ -83,14 +83,15 @@ def answer(text: str) -> dict:
         note(f"model chọn nhánh {clean_out}")
         return {"output": branches[clean_out]}
 
-    cited = set(_CITATION.findall(output))
+    cited = {c.upper() for c in _CITATION.findall(output)}
     available = {item["code"] for item in found}
-    if not cited or not cited <= available:
-        if found:
-            output = f"{output} [{found[0]['code']}]"
-            cited = {found[0]['code']}
-        else:
-            note("dừng: thiếu mã đoạn hoặc mã không nằm trong kết quả tra cứu")
-            return {"output": OUTSIDE}
+    invalid = cited - available
+    if invalid:
+        for bad in invalid:
+            output = re.sub(rf"\s*\[{re.escape(bad)}\]", "", output, flags=re.IGNORECASE).strip()
+        cited = cited & available
+    if not cited:
+        output = f"{output} [{found[0]['code']}]"
+        cited = {found[0]["code"]}
 
     return {"output": output, "sources": [item for item in found if item["code"] in cited]}

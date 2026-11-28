@@ -7,14 +7,14 @@
 ## 1. Đầu vào
 
 - **Persona** (`cost/personas.yaml`): 3 kiểu người dùng bám sát số liệu `evidence/data-mining.md`
-  - `dung_it` (50% share, 3 phiên/tháng, 1 lượt/phiên): học viên chỉ hỏi khi gặp lỗi lab khó. Nguồn: Phỏng vấn P1.
-  - `dung_vua` (30% share, 8 phiên/tháng, 2 lượt/phiên): học viên tra cứu đều đặn theo buổi học. Nguồn: Khảo sát L3A & data mining.
+  - `dung_it` (50% share, 3 phiên/tháng, 1 lượt/phiên): học viên chỉ hỏi khi gặp lỗi lab khó *(tự ước tính dựa trên nhóm không hỏi lặp trong `data/preclass/`)*.
+  - `dung_vua` (30% share, 8 phiên/tháng, 2 lượt/phiên): học viên tra cứu đều đặn theo buổi học *(tự ước tính theo trung bình 8.7 lượt/người trong `evidence/data-mining.md`)*.
   - `dung_nhieu` (20% share, 15 phiên/tháng, 4 lượt/phiên): nhóm hỏi chuỗi lặp lại nhiều lần. Nguồn: `evidence/data-mining.md` §2 (chiếm 66% tổng lượt chat).
 - **Số người dùng thật** 3 kịch bản lấy trực tiếp từ `data/preclass/`:
   - Thấp: 145 học viên (số học viên đã thực tế nhắn hỏi trợ giảng AI trong `chat.csv`).
   - Cơ sở: 436 học viên (số học viên hoạt động trong `events.csv`).
   - Cao: 721 học viên (toàn bộ học viên khoá L3 trong `learners.csv`).
-- **Giá** 2 mức model (từ Google AI Studio pricing ngày 27/11/2026):
+- **Giá** 2 mức model (xem ngày 27/11/2026 tại [Google AI Studio Pricing](https://ai.google.dev/pricing) và [OpenAI Pricing](https://openai.com/api/pricing/)):
   - Model cơ sở: `gemini-1.5-flash` ($0.075 input / $0.30 output trên 1 triệu token).
   - Model cao cấp: `gemini-1.5-pro` ($1.25 input / $5.00 output trên 1 triệu token).
 - **Tỉ lệ đạt** dùng để tính: Lấy từ kết quả Lượt 2 (`eval/run-2.csv`).

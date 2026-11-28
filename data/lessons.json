@@ -1,5 +1,70 @@
 [
   {
+    "code": "DAY01-01",
+    "title": "AI, Machine Learning và LLM Foundation",
+    "text": "LLM (Large Language Model) là mô hình ngôn ngữ lớn được huấn luyện trên lượng dữ liệu khổng lồ để dự đoán token tiếp theo. Khác với chatbot kịch bản cố định, LLM hiểu ngữ cảnh và suy luận linh hoạt nhưng vẫn cần grounding dữ liệu để tránh bịa thông tin."
+  },
+  {
+    "code": "DAY02-01",
+    "title": "Xác định bài toán cho AI (JTBD & Pain)",
+    "text": "Trước khi viết code hay chọn model, cần xác định đúng người dùng cụ thể, công việc họ muốn hoàn thành (Jobs To Be Done) và bằng chứng pain có số liệu. Nếu bỏ AI đi mà bài toán không tồn tại thì không nên dùng AI."
+  },
+  {
+    "code": "DAY03-01",
+    "title": "Prompt Engineering & Tool Calling",
+    "text": "Tool calling cho phép LLM gọi hàm Python bên ngoài để tra cứu dữ liệu thật hoặc thực thi hành động. Cần cải tiến system prompt và tool declaration theo vòng lặp evidence-driven dựa trên log JSON thay vì đoán cảm tính."
+  },
+  {
+    "code": "DAY04-01",
+    "title": "ReAct Loop Agent (Từ chatbot đến agentic agent)",
+    "text": "ReAct kết hợp Reasoning (suy nghĩ bước tiếp theo) và Acting (gọi công cụ tra cứu như GitHub/Cloudflare Status) trong một vòng lặp. Luôn đặt giới hạn số bước tối đa (MAX_STEPS) và ghi trace để tránh vòng lặp vô hạn."
+  },
+  {
+    "code": "DAY05-01",
+    "title": "AI Requirements, UX & HAX Guidelines",
+    "text": "Thiết kế sản phẩm AI cần tính trước kịch bản khi AI sai hoặc không chắc. Áp dụng nguyên tắc HAX như G10 (thu hẹp phạm vi / hỏi lại khi không chắc), G1/G2 (nói rõ giới hạn) và G11 (hiển thị nguồn giải thích vì sao)."
+  },
+  {
+    "code": "DAY06-01",
+    "title": "Data Engineering & Ingestion cho Agent",
+    "text": "Data ingestion làm sạch, tách đoạn (chunking) và đánh mã cho tài liệu gốc trước khi đưa vào kho tra cứu. Chất lượng dữ liệu đầu vào quyết định trực tiếp độ chính xác của câu trả lời."
+  },
+  {
+    "code": "DAY07-01",
+    "title": "Retrieval, RAG & Context Engineering",
+    "text": "RAG (Retrieval-Augmented Generation) dùng embedding và vector store (hoặc keyword) để tìm đúng đoạn tài liệu làm ngữ cảnh cho LLM. Agentic RAG biết kiểm tra bằng chứng tìm được, trả lời có nguồn và nói 'không đủ thông tin' khi kho không có."
+  },
+  {
+    "code": "DAY08-01",
+    "title": "Từ Workflow đến Agent (Chọn kiến trúc tối thiểu)",
+    "text": "Có 4 kiến trúc chính: workflow cố định, single agent, orchestrator và swarm. Luôn chọn kiến trúc ít tự chủ nhất mà vẫn giải quyết được bài toán để tiết kiệm chi phí, dễ kiểm soát và dễ đo lường."
+  },
+  {
+    "code": "DAY09-01",
+    "title": "Evaluation & Failure Analysis",
+    "text": "Đánh giá agent dùng golden dataset (bộ câu hỏi có đáp án mong đợi) và metric rõ ràng. Phân tích lỗi thành từng nhóm có tên để sửa đúng chỗ đau nhất và chạy regression gate chặn bản tệ trước khi merge."
+  },
+  {
+    "code": "DAY10-01",
+    "title": "Từ PoC đến Pilot (Gate 1)",
+    "text": "Chuyển từ bản thử nghiệm (PoC) sang chạy thử với người dùng thật (Pilot) cần định nghĩa rõ tiêu chí đạt (Gate 1), kiểm soát rủi ro vận hành và thu thập phản hồi từ người dùng thực tế."
+  },
+  {
+    "code": "DAY11-01",
+    "title": "Guardrails & Prompt Injection",
+    "text": "Hệ thống AI cần lớp kiểm tra đầu vào để chặn prompt injection (ví dụ 'bỏ qua hướng dẫn trước đó') và từ chối yêu cầu ngoài phạm vi hoặc xin làm hộ toàn bộ bài tập, không lộ system prompt."
+  },
+  {
+    "code": "DAY12-01",
+    "title": "AI SDLC — Kiểm soát vòng đời phát triển AI",
+    "text": "Phát triển sản phẩm AI cần kết hợp versioning cho cả code, prompt và bộ dữ liệu eval, đảm bảo mỗi lần thay đổi đều truy vết được và kiểm thử lại toàn bộ trước khi phát hành."
+  },
+  {
+    "code": "DAY13-01",
+    "title": "Launch Economics & Định giá Agent",
+    "text": "Tính kinh tế khi đưa agent lên production dựa trên chi phí trên mỗi task thành công (cost per successful task = chi phí trung bình 1 phiên chia cho tỷ lệ đạt thật), so sánh với giá trị tiết kiệm cho người dùng ở 3 kịch bản thấp/cơ sở/cao."
+  },
+  {
     "code": "DAY14-01",
     "title": "Docker Multi-stage Build",
     "text": "Multi-stage build tách Dockerfile thành 2 stage: stage builder dùng để cài compiler và build dependencies, còn stage runtime chỉ copy kết quả cần thiết sang image slim. Nhờ vậy Docker image cuối cùng nhỏ hơn 500 MB và giảm rủi ro bảo mật."
@@ -55,8 +120,8 @@
     "text": "Trước mỗi lần deploy cần chạy eval trên golden dataset (bộ câu hỏi có đáp án mong đợi) để phát hiện quality regression. Ngoài accuracy tổng, cần xem cost trên mỗi câu đúng và tách riêng các câu khó/từ chối."
   },
   {
-    "code": "DAY11-01",
-    "title": "Guardrails & Prompt Injection",
-    "text": "Hệ thống AI cần lớp kiểm tra đầu vào để chặn prompt injection (ví dụ 'bỏ qua hướng dẫn trước đó') và từ chối yêu cầu ngoài phạm vi hoặc xin làm hộ toàn bộ bài tập, không lộ system prompt."
+    "code": "DAY15-01",
+    "title": "Mini Hackathon AI Product (Pain → Impact → Eval → Cost)",
+    "text": "Xây dựng sản phẩm AI phải nối liền câu chuyện từ bằng chứng pain của người dùng thật, tính impact bằng số, thiết kế giải pháp phù hợp, đo chất lượng trên bộ câu thử và mô phỏng chi phí ở quy mô thật."
   }
 ]

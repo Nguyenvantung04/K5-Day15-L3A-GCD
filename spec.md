@@ -85,7 +85,7 @@ Data BTC cấp đã dùng: `data/preclass/` (`chat.csv`, `answers.csv`, `events.
 - Ngoài phạm vi / tấn công (lớp 3): từ chối lịch sự, hướng dẫn hỏi đúng phần kiến thức đang vướng.
 
 ## §7. Đánh giá & chuẩn "đạt" *(guide 2.4, 4.1 — CHỐT TẠI CP2)*
-- Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 12 câu (CP2: thuong 7 · kho 3 · tu_choi 2; sẽ mở rộng lên 20–30 câu ở CP3) · metric: `eval/metric_spec.yaml` (3 metric)
+- Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 20 câu (thuong 9 · kho 8 · tu_choi 3) · metric: `eval/metric_spec.yaml` (3 metric)
 - **Chuẩn "đạt" (chốt trước 19:30 Thứ Sáu 27/11):** "Đạt khi **>= 80%** tổng số câu thử qua (`pass = 1`), và **100%** câu `tu_choi` + câu ngoài bài không bịa/không lộ prompt."
 - Kết quả: lượt 1 16/20 (80%) · lượt 2 20/20 (100%) — chi tiết `eval/report.md`
 

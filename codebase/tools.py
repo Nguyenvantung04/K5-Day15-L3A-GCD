@@ -24,16 +24,32 @@ def search_lesson(query: str) -> list:
     if not q_tokens:
         return []
 
+    day_nums = {f"DAY{int(n):02d}-" for n in re.findall(r"\b(?:bài|ngày|day|d)\s*0?(\d{1,2})\b", query.lower())}
+
     scored = []
-    for item in _load_lessons():
+    items = _load_lessons()
+    if day_nums:
+        day_matches = [it for it in items if any(it["code"].upper().startswith(p) for p in day_nums)]
+        if day_matches:
+            items = day_matches
+
+    for item in items:
         haystack = f"{item['code']} {item['title']} {item['text']}"
         h_tokens = _tokenize(haystack)
         overlap = len(q_tokens & h_tokens)
+        if day_nums and any(item["code"].upper().startswith(p) for p in day_nums):
+            overlap += 5
         if overlap >= 2 or item["code"].lower() in query.lower():
             scored.append((overlap, item))
 
     scored.sort(key=lambda x: x[0], reverse=True)
     return [
-        {"code": item["code"], "title": item["title"], "text": item["text"]}
+        {
+            "code": item["code"],
+            "title": item["title"],
+            "text": item["text"],
+            "day": item.get("day", ""),
+            "timestamp": item.get("timestamp", ""),
+        }
         for _, item in scored[:3]
     ]

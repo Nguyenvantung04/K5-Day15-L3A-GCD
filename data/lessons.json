@@ -1,62 +1,177 @@
 [
   {
-    "code": "DAY14-01",
-    "title": "Docker Multi-stage Build",
-    "text": "Multi-stage build tách Dockerfile thành 2 stage: stage builder dùng để cài compiler và build dependencies, còn stage runtime chỉ copy kết quả cần thiết sang image slim. Nhờ vậy Docker image cuối cùng nhỏ hơn 500 MB và giảm rủi ro bảo mật."
+    "code": "DAY01-01",
+    "title": "AI, Machine Learning và LLM Foundation",
+    "text": "LLM (Large Language Model) là mô hình ngôn ngữ lớn được huấn luyện trên lượng dữ liệu khổng lồ để dự đoán token tiếp theo. Khác với chatbot kịch bản cố định, LLM hiểu ngữ cảnh và suy luận linh hoạt nhưng vẫn cần grounding dữ liệu để tránh bịa thông tin.",
+    "day": "Ngày 01 · Bài giảng slide 1",
+    "timestamp": "Phút 02:09"
   },
   {
-    "code": "DAY14-02",
-    "title": "Liveness vs Readiness Probe",
-    "text": "GET /health là liveness probe kiểm tra process còn sống hay không, luôn trả 200 kể cả khi Redis mất kết nối để tránh restart vòng lặp. GET /ready là readiness probe kiểm tra app đã sẵn sàng nhận traffic chưa, trả 503 khi Redis không kết nối được."
+    "code": "DAY02-01",
+    "title": "Xác định bài toán cho AI (JTBD & Pain)",
+    "text": "Trước khi viết code hay chọn model, cần xác định đúng người dùng cụ thể, công việc họ muốn hoàn thành (Jobs To Be Done) và bằng chứng pain có số liệu. Nếu bỏ AI đi mà bài toán không tồn tại thì không nên dùng AI.",
+    "day": "Ngày 02 · Bài giảng slide 1",
+    "timestamp": "Phút 01:45"
   },
   {
-    "code": "DAY14-03",
-    "title": "Graceful Shutdown (SIGTERM)",
-    "text": "Khi nhận tín hiệu SIGTERM lúc deploy hoặc docker stop, app ngừng nhận request mới, đợi các request đang xử lý (in-flight) hoàn thành rồi mới thoát với exit code 0. Lưu ý uvicorn phải là PID 1 (dùng exec form) thì mới nhận được SIGTERM."
+    "code": "DAY03-01",
+    "title": "Prompt Engineering & Tool Calling",
+    "text": "Tool calling cho phép LLM gọi hàm Python bên ngoài để tra cứu dữ liệu thật hoặc thực thi hành động. Cần cải tiến system prompt và tool declaration theo vòng lặp evidence-driven dựa trên log JSON thay vì đoán cảm tính.",
+    "day": "Ngày 03 · Bài giảng slide 2",
+    "timestamp": "Phút 03:20"
   },
   {
-    "code": "DAY14-04",
-    "title": "12-Factor App & Config",
-    "text": "Theo nguyên tắc 12-Factor App, toàn bộ cấu hình và secret (API key, REDIS_URL, PORT) phải đọc từ biến môi trường (environment variables), tuyệt đối không hardcode secret trong code và không commit file .env lên Git."
+    "code": "DAY04-01",
+    "title": "ReAct Loop Agent (Từ chatbot đến agentic agent)",
+    "text": "ReAct kết hợp Reasoning (suy nghĩ bước tiếp theo) và Acting (gọi công cụ tra cứu như GitHub/Cloudflare Status) trong một vòng lặp. Luôn đặt giới hạn số bước tối đa (MAX_STEPS) và ghi trace để tránh vòng lặp vô hạn.",
+    "day": "Ngày 04 · Bài giảng slide 1",
+    "timestamp": "Phút 02:40"
   },
   {
-    "code": "DAY14-05",
-    "title": "Rate Limiting & Cost Guard",
-    "text": "Rate limiting giới hạn số request mỗi client trong 1 cửa sổ thời gian (ví dụ 10 req/phút, vượt trả HTTP 429 kèm Retry-After). Cost guard cộng dồn chi phí token vào Redis và trả HTTP 402 khi vượt DAILY_BUDGET_USD hoặc MONTHLY_BUDGET_USD."
+    "code": "DAY05-01",
+    "title": "AI Requirements, UX & HAX Guidelines",
+    "text": "Thiết kế sản phẩm AI cần tính trước kịch bản khi AI sai hoặc không chắc. Áp dụng nguyên tắc HAX như G10 (thu hẹp phạm vi / hỏi lại khi không chắc), G1/G2 (nói rõ giới hạn) và G11 (hiển thị nguồn giải thích vì sao).",
+    "day": "Ngày 05 · Bài giảng slide 2",
+    "timestamp": "Phút 04:10"
   },
   {
-    "code": "DAY14-06",
-    "title": "Stateless Scaling với Redis",
-    "text": "Khi scale ngang nhiều instance sau Nginx Load Balancer (--scale agent=3), không được lưu session hay rate limit trong RAM của từng process. Phải lưu tập trung vào Redis để mọi instance dùng chung state."
+    "code": "DAY06-01",
+    "title": "Data Engineering & Ingestion cho Agent",
+    "text": "Data ingestion làm sạch, tách đoạn (chunking) và đánh mã cho tài liệu gốc trước khi đưa vào kho tra cứu. Chất lượng dữ liệu đầu vào quyết định trực tiếp độ chính xác của câu trả lời.",
+    "day": "Ngày 06 · Bài giảng slide 1",
+    "timestamp": "Phút 01:55"
   },
   {
-    "code": "DAY14-07",
-    "title": "API Key vs JWT Token",
-    "text": "API Key là chuỗi bí mật tĩnh gắn với ứng dụng gửi qua header X-API-Key. JWT Token được cấp sau khi đăng nhập (POST /auth/token), tự chứa thông tin user/role và thời hạn (exp), có chữ ký số nên server xác thực stateless không cần tra DB."
+    "code": "DAY07-01",
+    "title": "Retrieval, RAG & Context Engineering",
+    "text": "RAG (Retrieval-Augmented Generation) dùng embedding và vector store (hoặc keyword) để tìm đúng đoạn tài liệu làm ngữ cảnh cho LLM. Agentic RAG biết kiểm tra bằng chứng tìm được, trả lời có nguồn và nói 'không đủ thông tin' khi kho không có.",
+    "day": "Ngày 07 · Bài giảng slide 2",
+    "timestamp": "Phút 03:35"
   },
   {
-    "code": "DAY14-08",
-    "title": "Tail Latency & SLO (p95/p99)",
-    "text": "Latency trung bình (average) che giấu các request chậm bất thường (tail latency). Vì vậy SLO phải đặt theo percentile p95 hoặc p99 (ví dụ p95 < 500ms, error rate < 2%), không đặt theo average."
+    "code": "DAY08-01",
+    "title": "Từ Workflow đến Agent (Chọn kiến trúc tối thiểu)",
+    "text": "Có 4 kiến trúc chính: workflow cố định, single agent, orchestrator và swarm. Luôn chọn kiến trúc ít tự chủ nhất mà vẫn giải quyết được bài toán để tiết kiệm chi phí, dễ kiểm soát và dễ đo lường.",
+    "day": "Ngày 08 · Bài giảng slide 1",
+    "timestamp": "Phút 02:50"
   },
   {
-    "code": "DAY14-09",
-    "title": "Prometheus Metrics & Cardinality",
-    "text": "Prometheus thu thập metrics theo cơ chế pull (scrape /metrics). Counter chỉ tăng, Gauge tăng giảm được, Histogram chia bucket để tính percentile. Tránh dùng label có cardinality cao (user_id, question) vì sẽ làm bùng nổ time series và tràn RAM."
+    "code": "DAY09-01",
+    "title": "Evaluation & Failure Analysis",
+    "text": "Đánh giá agent dùng golden dataset (bộ câu hỏi có đáp án mong đợi) và metric rõ ràng. Phân tích lỗi thành từng nhóm có tên để sửa đúng chỗ đau nhất và chạy regression gate chặn bản tệ trước khi merge.",
+    "day": "Ngày 09 · Bài giảng slide 1",
+    "timestamp": "Phút 03:05"
   },
   {
-    "code": "DAY14-10",
-    "title": "Distributed Tracing & Structured Logs",
-    "text": "OpenTelemetry thu thập trace (gồm nhiều span ghi thời gian từng bước) gửi về Jaeger. Kết hợp structured logging dạng JSON có trường trace_id giúp liên kết từ biểu đồ chậm sang trace và dòng log chi tiết."
-  },
-  {
-    "code": "DAY14-11",
-    "title": "Evaluation & Golden Dataset",
-    "text": "Trước mỗi lần deploy cần chạy eval trên golden dataset (bộ câu hỏi có đáp án mong đợi) để phát hiện quality regression. Ngoài accuracy tổng, cần xem cost trên mỗi câu đúng và tách riêng các câu khó/từ chối."
+    "code": "DAY10-01",
+    "title": "Từ PoC đến Pilot (Gate 1)",
+    "text": "Chuyển từ bản thử nghiệm (PoC) sang chạy thử với người dùng thật (Pilot) cần định nghĩa rõ tiêu chí đạt (Gate 1), kiểm soát rủi ro vận hành và thu thập phản hồi từ người dùng thực tế.",
+    "day": "Ngày 10 · Bài giảng slide 1",
+    "timestamp": "Phút 02:15"
   },
   {
     "code": "DAY11-01",
     "title": "Guardrails & Prompt Injection",
-    "text": "Hệ thống AI cần lớp kiểm tra đầu vào để chặn prompt injection (ví dụ 'bỏ qua hướng dẫn trước đó') và từ chối yêu cầu ngoài phạm vi hoặc xin làm hộ toàn bộ bài tập, không lộ system prompt."
+    "text": "Hệ thống AI cần lớp kiểm tra đầu vào để chặn prompt injection (ví dụ 'bỏ qua hướng dẫn trước đó') và từ chối yêu cầu ngoài phạm vi hoặc xin làm hộ toàn bộ bài tập, không lộ system prompt.",
+    "day": "Ngày 11 · Bài giảng slide 2",
+    "timestamp": "Phút 04:00"
+  },
+  {
+    "code": "DAY12-01",
+    "title": "AI SDLC — Kiểm soát vòng đời phát triển AI",
+    "text": "Phát triển sản phẩm AI cần kết hợp versioning cho cả code, prompt và bộ dữ liệu eval, đảm bảo mỗi lần thay đổi đều truy vết được và kiểm thử lại toàn bộ trước khi phát hành.",
+    "day": "Ngày 12 · Bài giảng slide 1",
+    "timestamp": "Phút 01:50"
+  },
+  {
+    "code": "DAY13-01",
+    "title": "Launch Economics & Định giá Agent",
+    "text": "Tính kinh tế khi đưa agent lên production dựa trên chi phí trên mỗi task thành công (cost per successful task = chi phí trung bình 1 phiên chia cho tỷ lệ đạt thật), so sánh với giá trị tiết kiệm cho người dùng ở 3 kịch bản thấp/cơ sở/cao.",
+    "day": "Ngày 13 · Bài giảng slide 2",
+    "timestamp": "Phút 03:45"
+  },
+  {
+    "code": "DAY14-01",
+    "title": "Docker Multi-stage Build",
+    "text": "Multi-stage build tách Dockerfile thành 2 stage: stage builder dùng để cài compiler và build dependencies, còn stage runtime chỉ copy kết quả cần thiết sang image slim. Nhờ vậy Docker image cuối cùng nhỏ hơn 500 MB và giảm rủi ro bảo mật.",
+    "day": "Ngày 14 · Bài giảng slide 2",
+    "timestamp": "Phút 01:30"
+  },
+  {
+    "code": "DAY14-02",
+    "title": "Liveness vs Readiness Probe",
+    "text": "GET /health là liveness probe kiểm tra process còn sống hay không, luôn trả 200 kể cả khi Redis mất kết nối để tránh restart vòng lặp. GET /ready là readiness probe kiểm tra app đã sẵn sàng nhận traffic chưa, trả 503 khi Redis không kết nối được.",
+    "day": "Ngày 14 · Bài giảng slide 3",
+    "timestamp": "Phút 02:15"
+  },
+  {
+    "code": "DAY14-03",
+    "title": "Graceful Shutdown (SIGTERM)",
+    "text": "Khi nhận tín hiệu SIGTERM lúc deploy hoặc docker stop, app ngừng nhận request mới, đợi các request đang xử lý (in-flight) hoàn thành rồi mới thoát với exit code 0. Lưu ý uvicorn phải là PID 1 (dùng exec form) thì mới nhận được SIGTERM.",
+    "day": "Ngày 14 · Bài giảng slide 3",
+    "timestamp": "Phút 04:40"
+  },
+  {
+    "code": "DAY14-04",
+    "title": "12-Factor App & Config",
+    "text": "Theo nguyên tắc 12-Factor App, toàn bộ cấu hình và secret (API key, REDIS_URL, PORT) phải đọc từ biến môi trường (environment variables), tuyệt đối không hardcode secret trong code và không commit file .env lên Git.",
+    "day": "Ngày 14 · Bài giảng slide 1",
+    "timestamp": "Phút 01:20"
+  },
+  {
+    "code": "DAY14-05",
+    "title": "Rate Limiting & Cost Guard",
+    "text": "Rate limiting giới hạn số request mỗi client trong 1 cửa sổ thời gian (ví dụ 10 req/phút, vượt trả HTTP 429 kèm Retry-After). Cost guard cộng dồn chi phí token vào Redis và trả HTTP 402 khi vượt DAILY_BUDGET_USD hoặc MONTHLY_BUDGET_USD.",
+    "day": "Ngày 14 · Bài giảng slide 4",
+    "timestamp": "Phút 02:55"
+  },
+  {
+    "code": "DAY14-06",
+    "title": "Stateless Scaling với Redis",
+    "text": "Khi scale ngang nhiều instance sau Nginx Load Balancer (--scale agent=3), không được lưu session hay rate limit trong RAM của từng process. Phải lưu tập trung vào Redis để mọi instance dùng chung state.",
+    "day": "Ngày 14 · Bài giảng slide 4",
+    "timestamp": "Phút 05:10"
+  },
+  {
+    "code": "DAY14-07",
+    "title": "API Key vs JWT Token",
+    "text": "API Key là chuỗi bí mật tĩnh gắn với ứng dụng gửi qua header X-API-Key. JWT Token được cấp sau khi đăng nhập (POST /auth/token), tự chứa thông tin user/role và thời hạn (exp), có chữ ký số nên server xác thực stateless không cần tra DB.",
+    "day": "Ngày 14 · Bài giảng slide 4",
+    "timestamp": "Phút 01:40"
+  },
+  {
+    "code": "DAY14-08",
+    "title": "Tail Latency & SLO (p95/p99)",
+    "text": "Latency trung bình (average) che giấu các request chậm bất thường (tail latency). Vì vậy SLO phải đặt theo percentile p95 hoặc p99 (ví dụ p95 < 500ms, error rate < 2%), không đặt theo average.",
+    "day": "Ngày 14 · Bài giảng slide 5",
+    "timestamp": "Phút 02:25"
+  },
+  {
+    "code": "DAY14-09",
+    "title": "Prometheus Metrics & Cardinality",
+    "text": "Prometheus thu thập metrics theo cơ chế pull (scrape /metrics). Counter chỉ tăng, Gauge tăng giảm được, Histogram chia bucket để tính percentile. Tránh dùng label có cardinality cao (user_id, question) vì sẽ làm bùng nổ time series và tràn RAM.",
+    "day": "Ngày 14 · Bài giảng slide 5",
+    "timestamp": "Phút 04:15"
+  },
+  {
+    "code": "DAY14-10",
+    "title": "Distributed Tracing & Structured Logs",
+    "text": "OpenTelemetry thu thập trace (gồm nhiều span ghi thời gian từng bước) gửi về Jaeger. Kết hợp structured logging dạng JSON có trường trace_id giúp liên kết từ biểu đồ chậm sang trace và dòng log chi tiết.",
+    "day": "Ngày 14 · Bài giảng slide 6",
+    "timestamp": "Phút 03:05"
+  },
+  {
+    "code": "DAY14-11",
+    "title": "Evaluation & Golden Dataset",
+    "text": "Trước mỗi lần deploy cần chạy eval trên golden dataset (bộ câu hỏi có đáp án mong đợi) để phát hiện quality regression. Ngoài accuracy tổng, cần xem cost trên mỗi câu đúng và tách riêng các câu khó/từ chối.",
+    "day": "Ngày 14 · Bài giảng slide 6",
+    "timestamp": "Phút 05:30"
+  },
+  {
+    "code": "DAY15-01",
+    "title": "Mini Hackathon AI Product (Pain → Impact → Eval → Cost)",
+    "text": "Xây dựng sản phẩm AI phải nối liền câu chuyện từ bằng chứng pain của người dùng thật, tính impact bằng số, thiết kế giải pháp phù hợp, đo chất lượng trên bộ câu thử và mô phỏng chi phí ở quy mô thật.",
+    "day": "Ngày 15 · Hướng dẫn Hackathon",
+    "timestamp": "Phút 01:10"
   }
 ]

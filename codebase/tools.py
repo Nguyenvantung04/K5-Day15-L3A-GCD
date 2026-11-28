@@ -24,11 +24,15 @@ def search_lesson(query: str) -> list:
     if not q_tokens:
         return []
 
+    day_nums = {f"DAY{int(n):02d}-" for n in re.findall(r"\b(?:bài|ngày|day|d)\s*0?(\d{1,2})\b", query.lower())}
+
     scored = []
     for item in _load_lessons():
-        haystack = f"{item['code']} {item['title']} {item['text']}"
+        haystack = f"{item['code']} {item['title']} {item['text']} {item.get('day', '')}"
         h_tokens = _tokenize(haystack)
         overlap = len(q_tokens & h_tokens)
+        if any(item["code"].upper().startswith(prefix) for prefix in day_nums):
+            overlap += 5
         if overlap >= 2 or item["code"].lower() in query.lower():
             scored.append((overlap, item))
 
